@@ -9,8 +9,9 @@
 <meta property="og:description" content="Uji logika IoT rumah kaca tanpa hardware, langsung di browser.">
 <meta name="theme-color" content="#0b1210">
 <style>
-/* Hallmark · genre: modern-minimal · theme: custom (deep green, instrument panel) · icons: inline Lucide paths
- * pre-emit critique: P4 H4 E4 S5 R4 V4 */
+/* Hallmark · macrostructure: Workbench · genre: modern-minimal · theme: custom (deep green, instrument panel)
+ * tone: technical · anchor hue: green 150 · icons: inline Lucide paths
+ * pre-emit critique: P4 H4 E5 S5 R4 V4 */
 :root{
   --c-bg:#0b1210; --c-panel:#111b18; --c-panel-2:#16231f; --c-line:#24352f;
   --c-text:#e3ece8; --c-muted:#8ea39b; --c-accent:#3ddc84; --c-accent-ink:#06180f;
@@ -20,6 +21,7 @@
   --r-sm:6px; --r-md:12px; --r-lg:16px;
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px;
   --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:20px; --fs-xl:32px; --fs-2xl:44px;
+  --icon-sm:16px; --icon-lg:28px; --chart-h:220px; --log-h:200px;
   --focus:0 0 0 3px color-mix(in srgb,var(--c-accent) 55%,transparent);
 }
 *{box-sizing:border-box}
@@ -50,19 +52,20 @@ select{width:100%;background:var(--c-panel-2);color:var(--c-text);border:1px sol
 @media(min-width:640px){.sensors{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sensor{background:var(--c-panel-2);border:1px solid var(--c-line);border-radius:var(--r-md);padding:var(--s-4);min-width:0}
 .sensor .k{display:flex;align-items:center;gap:var(--s-2);font-size:var(--fs-xs);color:var(--c-muted);text-transform:uppercase;letter-spacing:.06em}
-.sensor .v{font:700 var(--fs-xl)/1.1 var(--font-mono);margin:var(--s-2) 0 var(--s-1)}
+.sensor .v{font:700 var(--fs-xl)/1.1 var(--font-mono);margin:var(--s-2) 0 var(--s-1);white-space:nowrap}
 .sensor .v small{font-size:var(--fs-sm);color:var(--c-muted);font-weight:400}
-.sensor .t{font-size:var(--fs-xs);color:var(--c-muted)}
+.sensor .t{font-size:var(--fs-xs);color:var(--c-muted);line-height:1.4}
+.sensor .t span{display:block;white-space:nowrap}
 .sensor[data-state=low] .v{color:var(--c-cool)}
 .sensor[data-state=high] .v{color:var(--c-hot)}
 .sensor[data-state=ok] .v{color:var(--c-accent)}
-.sensor svg{width:16px;height:16px;flex:none}
-canvas{width:100%;height:220px;display:block;margin-top:var(--s-4);background:var(--c-panel-2);border:1px solid var(--c-line);border-radius:var(--r-md)}
+.sensor svg{width:var(--icon-sm);height:var(--icon-sm);flex:none}
+canvas{width:100%;height:var(--chart-h);display:block;margin-top:var(--s-4);background:var(--c-panel-2);border:1px solid var(--c-line);border-radius:var(--r-md)}
 .legend{display:flex;flex-wrap:wrap;gap:var(--s-4);font-size:var(--fs-xs);color:var(--c-muted);margin-top:var(--s-2)}
 .legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:var(--s-1);vertical-align:middle}
 .actuators{display:grid;gap:var(--s-3);grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s-4)}
 .act{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);padding:var(--s-4) var(--s-2);background:var(--c-panel-2);border:1px solid var(--c-line);border-radius:var(--r-md);color:var(--c-muted);font:600 var(--fs-sm)/1 var(--font-body);cursor:pointer;transition:border-color .2s,color .2s}
-.act svg{width:28px;height:28px}
+.act svg{width:var(--icon-lg);height:var(--icon-lg)}
 .act[aria-pressed=true]{border-color:var(--c-accent);color:var(--c-accent)}
 .act[aria-pressed=true] svg.spin{animation:spin 1s linear infinite}
 .act:disabled{cursor:default}
@@ -72,13 +75,16 @@ canvas{width:100%;height:220px;display:block;margin-top:var(--s-4);background:va
 @media(min-width:900px){.lower{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 pre{margin:0;font:var(--fs-xs)/1.6 var(--font-mono);color:var(--c-muted);white-space:pre-wrap;overflow-wrap:anywhere}
 pre .key{color:var(--c-sun)} pre .num{color:var(--c-accent)}
-ol.log{list-style:none;margin:0;padding:0;font:var(--fs-xs)/1.5 var(--font-mono);max-height:200px;overflow:auto}
+ol.log{list-style:none;margin:0;padding:0;font:var(--fs-xs)/1.5 var(--font-mono);max-height:var(--log-h);overflow:auto}
 ol.log li{padding:var(--s-1) 0;border-bottom:1px dashed var(--c-line);color:var(--c-muted)}
 ol.log li b{color:var(--c-text);font-weight:600}
 ol.log:empty::before{content:"Belum ada kejadian. Ubah cuaca di panel kiri.";color:var(--c-muted)}
 footer{margin-top:var(--s-6);font-size:var(--fs-sm);color:var(--c-muted)}
 @media(prefers-reduced-motion:reduce){.act[aria-pressed=true] svg.spin{animation:none}}
-@media(max-width:480px){h1{font-size:var(--fs-xl)}.clock{text-align:left}}
+@media(max-width:480px){h1{font-size:var(--fs-xl)}.clock{text-align:left}.sensor{padding:var(--s-3)}.sensor .v{font-size:var(--fs-lg)}.panel{padding:var(--s-4)}}
+@media(max-width:899px){.grid main{order:-1}}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--s-4);font-size:var(--fs-xs);color:var(--c-muted)}
+.chart-head + canvas{margin-top:var(--s-2)}
 </style>
 </head>
 <body>
@@ -142,13 +148,14 @@ footer{margin-top:var(--s-6);font-size:var(--fs-sm);color:var(--c-muted)}
         <div class="sensor" id="s-soil"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Tanah</div><div class="v">–</div><div class="t"></div></div>
         <div class="sensor" id="s-lux"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Cahaya</div><div class="v">–</div><div class="t"></div></div>
       </div>
+      <div class="chart-head"><span>24 jam terakhir</span><span>sekarang →</span></div>
       <canvas id="chart" aria-label="Grafik riwayat sensor 24 jam simulasi" role="img"></canvas>
       <div class="legend"><span><i style="background:var(--c-hot)"></i>Suhu</span><span><i style="background:var(--c-cool)"></i>Kelembapan udara</span><span><i style="background:var(--c-water)"></i>Kelembapan tanah</span><span><i style="background:var(--c-sun)"></i>Cahaya</span></div>
 
       <div class="actuators">
         <button class="act" id="a-fan" type="button" aria-pressed="false"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z"/><path d="M12 12v.01"/></svg>Kipas<small>mati</small></button>
         <button class="act" id="a-pump" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>Pompa<small>mati</small></button>
-        <button class="act" id="a-lamp" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Lampu tumbuh<small>mati</small></button>
+        <button class="act" id="a-lamp" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Lampu<small>mati</small></button>
       </div>
     </main>
   </div>
@@ -175,6 +182,7 @@ const CROPS = {
   anggrek: {name:"Anggrek", temp:[20,29], hum:[65,85], soil:[40,60], lux:[10000,30000]},
 };
 const $ = id => document.getElementById(id);
+const LAMP_LUX = 22000;
 const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
 const rnd = s => (Math.random()-.5)*s;
 
@@ -183,7 +191,11 @@ function reset(){
   state = {min:6*60, day:1, temp:26, hum:70, soil:70, lux:0, fan:false, pump:false, lamp:false};
   history = [];
   $("log").innerHTML = "";
-  log("Simulasi dimulai untuk " + CROPS[cropKey].name);
+  const quiet = log; log = () => {};
+  for (let i = 0; i < 1440; i++){ step(1); if (i % 5 === 0) history.push({temp:state.temp,hum:state.hum,soil:state.soil,lux:state.lux}); }
+  log = quiet;
+  state.min = 6*60; state.day = 1;
+  log("Simulasi dimulai untuk " + CROPS[cropKey].name + " (grafik berisi 24 jam sebelumnya)");
 }
 
 function sunFactor(min){ // 0..1 between 06:00 and 18:00
@@ -191,7 +203,7 @@ function sunFactor(min){ // 0..1 between 06:00 and 18:00
   return h < 6 || h > 18 ? 0 : Math.sin(Math.PI*(h-6)/12);
 }
 
-function log(text){
+let log = function(text){
   const li = document.createElement("li");
   li.innerHTML = "<b>" + fmtTime(state.min) + "</b> " + text;
   $("log").prepend(li);
@@ -202,7 +214,7 @@ function fmtTime(min){ const m = Math.floor(min)%1440; return String(Math.floor(
 function setAct(key, on, why){
   if (state[key] === on) return;
   state[key] = on;
-  const names = {fan:"Kipas", pump:"Pompa", lamp:"Lampu tumbuh"};
+  const names = {fan:"Kipas", pump:"Pompa", lamp:"Lampu"};
   log(names[key] + (on ? " menyala" : " mati") + (why ? " · " + why : ""));
 }
 
@@ -213,9 +225,13 @@ function control(){
   else if (state.temp < c.temp[1] - 2 && state.hum < c.hum[1]) setAct("fan", false);
   if (state.soil < c.soil[0]) setAct("pump", true, "tanah " + state.soil.toFixed(0) + "%");
   else if (state.soil > (c.soil[0]+c.soil[1])/2 + 5) setAct("pump", false, "target tercapai");
-  const h = (state.min%1440)/60;
-  const needLight = h >= 5 && h < 21 && state.lux < c.lux[0];
-  setAct("lamp", needLight, needLight ? "cahaya kurang" : "");
+  // Lamp: the light sensor also sees the lamp, so only switch off once the
+  // light WITHOUT the lamp would be enough (hysteresis), or outside 05:00-21:00.
+  const h = (state.min%1440)/60, daytime = h >= 5 && h < 21;
+  const ambient = state.lux - (state.lamp ? LAMP_LUX : 0);
+  if (!daytime) setAct("lamp", false, "di luar jam tanam");
+  else if (!state.lamp && state.lux < c.lux[0]) setAct("lamp", true, "cahaya kurang");
+  else if (state.lamp && ambient > c.lux[0] * 1.1) setAct("lamp", false, "matahari sudah cukup");
 }
 
 function step(dtMin){
@@ -231,7 +247,7 @@ function step(dtMin){
   const evap = (0.008 + Math.max(0,state.temp-20)*0.0015 + sun*0.01) * dtMin;
   state.soil = clamp(state.soil - evap + (state.pump ? 0.25*dtMin : 0), 0, 100);
   // light
-  state.lux = Math.max(0, sun*95000 + (state.lamp ? 22000 : 0) + rnd(400));
+  state.lux = Math.max(0, sun*95000 + (state.lamp ? LAMP_LUX : 0) + rnd(400));
   state.min += dtMin;
   if (state.min >= state.day*1440) { state.day++; }
   control();
@@ -242,7 +258,7 @@ function setSensor(id, val, unit, range, digits){
   const el = $(id), st = judge(val, range);
   el.dataset.state = st;
   el.querySelector(".v").innerHTML = val.toFixed(digits) + " <small>" + unit + "</small>";
-  el.querySelector(".t").textContent = (st==="ok" ? "Aman" : st==="low" ? "Terlalu rendah" : "Terlalu tinggi") + " · target " + range[0].toLocaleString("id") + "–" + range[1].toLocaleString("id");
+  el.querySelector(".t").innerHTML = "<span>" + (st==="ok" ? "Aman" : st==="low" ? "Terlalu rendah" : "Terlalu tinggi") + "</span><span>Target " + range[0].toLocaleString("id") + "–" + range[1].toLocaleString("id") + " " + unit + "</span>";
 }
 
 function render(){
